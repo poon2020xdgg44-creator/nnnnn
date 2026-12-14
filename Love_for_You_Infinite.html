@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>มึงจะไปเที่ยวกับกูมั้ย — Infinite Meme Edition</title>
+<style>
+:root{--ink:#191919;--paper:#fffdf6;--pink:#ff4fa3;--yellow:#ffe45c;--blue:#69d7ff;--green:#8cff9b}
+*{box-sizing:border-box}body{margin:0;background:var(--yellow);color:var(--ink);font-family:system-ui,"Tahoma",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#111 1px,transparent 1px);background-size:13px 13px}
+.wrap{max-width:850px;margin:auto;padding:22px 16px 50px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:900}
+.tag{background:#111;color:white;padding:7px 12px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--pink)}
+.card{background:var(--paper);border:4px solid #111;border-radius:18px;box-shadow:9px 9px 0 #111;padding:clamp(18px,4vw,34px);margin:24px 0}
+h1{font-size:clamp(2.2rem,8vw,4.5rem);line-height:1.02;margin:8px 0 14px;font-weight:1000;letter-spacing:-2px}
+h2{font-size:clamp(1.5rem,5vw,2.4rem);margin:8px 0}
+p{font-size:1.08rem;line-height:1.6}.meme{font-size:clamp(4rem,15vw,7rem);text-align:center;line-height:1.15;filter:drop-shadow(4px 4px 0 var(--yellow))}
+.caption{font-weight:900;text-align:center;font-size:1.05rem;background:var(--blue);border:3px solid #111;padding:9px;transform:rotate(-1deg);margin:12px auto;max-width:550px}
+.buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+button{font:900 1rem inherit;font-family:inherit;font-size:1rem;font-weight:900;border:3px solid #111;border-radius:12px;padding:13px 20px;cursor:pointer;box-shadow:4px 4px 0 #111;transition:transform .12s,box-shadow .12s}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
+.yes{background:var(--green)}.no{background:#ff8e8e}.mainbtn{background:var(--pink);color:#111}
+button:focus-visible{outline:4px dashed #111;outline-offset:4px}
+.hidden{display:none!important}.progress{height:16px;border:3px solid #111;border-radius:99px;background:white;overflow:hidden;margin:15px 0}.bar{height:100%;width:0;background:var(--pink);transition:width .25s}
+.gamebox{background:#fff;border:3px dashed #111;border-radius:14px;padding:18px;margin:18px 0;text-align:center}.catch-arena{position:relative;height:230px;max-width:100%;margin:8px auto 0;overflow:hidden;border-radius:10px;background:linear-gradient(135deg,#fffdf6,#fff)}.catch-arena .tile{position:absolute;min-width:70px;min-height:65px;touch-action:manipulation;transition:left .16s ease,top .16s ease;z-index:1}
+.big{font-size:2.4rem;font-weight:1000}.choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+.choice{min-width:75px;background:var(--yellow)}.tile{font-size:2rem;min-width:70px;min-height:65px;background:#fff}
+.status{font-weight:900;min-height:28px;margin-top:12px}
+input{font:inherit;padding:12px;border:3px solid #111;border-radius:10px;max-width:100%;width:240px}
+.small{font-size:.9rem;color:#444}.footer{text-align:center;font-weight:800;margin-top:28px}
+#noBtn{position:relative}
+@media(max-width:520px){.card{box-shadow:6px 6px 0 #111}.buttons button{width:100%}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="tag">MEME INVITATION™</span><span>ภารกิจ: ไปเที่ยวกับกูสะ 🫡</span></div>
+
+  <section id="intro" class="card">
+    <div class="meme">🗿👉🚌</div>
+    <div class="caption">POV: มึงต้องออกจากบ้านไปเที่ยวกับกู</div>
+    <h1>ไป<br>ไหมมมม?!</h1>
+    <p>ขอเชิญท่านร่วมภารกิจออกไปเที่ยว กินของอร่อย และสร้างตำนานกับกู 🤝</p>
+    <div class="buttons">
+      <button class="yes" onclick="startParty()">จัด 🎉</button>
+      <button class="no" id="noBtn" onclick="decline()">ไม่ไปอะ 😴</button>
+    </div>
+    <p class="small" style="text-align:center">*ไม่สะดวกก็ปฏิเสธได้ ไม่งอน (มั้ง) 😂*</p>
+  </section>
+
+  <section id="game" class="card hidden">
+    <div class="top"><span class="tag">INFINITE MINI GAME MODE</span><span id="counter">รอบ 1 • เกม 1/5</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="meme" id="meme">🧠</div>
+    <h2 id="gameTitle">ด่านที่ 1</h2>
+    <p id="gameDesc"></p>
+    <div class="gamebox" id="gameArea"></div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="buttons"><button class="mainbtn hidden" id="nextBtn" onclick="nextGame()">ไปด่านต่อไป ➜</button></div>
+    <p class="caption" id="loopMessage">จนกว่ามึงจะไปเที่ยวกับกู เกมนี้จะไม่มีวันจบ 😂</p><p class="small">หมายเหตุ: จะหยุดเล่นหรือปฏิเสธก็ได้เสมอ</p><div class="buttons"><button class="no" onclick="decline()">พอแล้ว กูไม่ไป 😌</button></div>
+  </section>
+
+  <section id="ending" class="card hidden">
+    <div class="meme" id="endMeme">🗿</div>
+    <div class="caption">MISSION COMPLETE (ผ่านครบ 5 ด่านแล้ว!)</div>
+    <h1 id="endTitle">สรุปว่า...</h1>
+    <p id="endText">สรุปมึงจะไปมั้ย</p>
+    <div class="buttons">
+      <button class="yes" onclick="celebrate()">มึงจะไปดีๆมั้ย🎊</button>
+      <button class="no" onclick="decline()">ก็กุไม่ไปอะเป็นคไร😌</button>
+    </div>
+  </section>
+
+  <section id="celebration" class="card hidden">
+    <div class="meme">🥳🎉🕺</div>
+    <h1>เยสสส!</h1>
+    <div class="caption">ดีใจที่มึงตกลงไปเที่ยวด้วยกัน 🎉</div>
+    <p>งั้นค่อยนัดวัน เวลา และสถานที่ที่สะดวกด้วยกัน 😎</p>
+    <div class="buttons"><button class="mainbtn" onclick="location.reload()">ไอสาสสสส 🔁</button></div>
+  </section>
+  <section id="declined" class="card hidden">
+    <div class="meme">🫡🛌</div>
+    <h1>สาดไปสมาชิก...</h1>
+    <div class="caption">โอเค ไว้โอกาสหน้าก็ได้</div>
+    <p>ไม่เป็นไร ไว้มีโอกาสค่อยไปเที่ยวกัน </p>
+    <div class="buttons"><button class="mainbtn" onclick="location.reload()">กลับไปหน้าแรก</button></div>
+  </section>
+  <div class="footer">ทำด้วยความกวนระดับ 9999% • ชวนไปเที่ยวด้วยกันนะ</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let level=0, done=false, catchCount=0, memoryPick=[], round=1;
+const roundTaunts=[
+ "รอบแรกเอง อย่าเพิ่งถอดใจ 😂",
+ "ยังอยู่อีกเหรอวะ 555",
+ "ความพยายามมึงเริ่มน่านับถือแล้วนะ",
+ "รอบนี้ก็ยังหนีทริปไม่พ้นสินะ 🗿",
+ "ระบบเริ่มสงสัยแล้วว่ามึงว่างมาก 😂",
+ "อีกนิดเดียว... หรืออาจจะอีกหลายรอบก็ได้"
+];
+const games=[
+ {title:"เกมที่ 1: อย่าปล่อยให้มีมหนี!",desc:"กดจับเจ้า 🗿 ให้ได้ 3 ครั้ง ก่อนมันจะหนีไปเที่ยวเอง",meme:"🗿"},
+ {title:"เกมที่ 2: เลือกของจำเป็น",desc:"เลือกของที่ควรพกไปเที่ยวให้ครบ 2 อย่าง",meme:"🎒"},
+ {title:"เกมที่ 3: จำให้แม่น!",desc:"จำลำดับอีโมจิ แล้วกดตามให้ถูก",meme:"🧠"},
+ {title:"เกมที่ 4: ตอบไวอย่าคิดเยอะ",desc:"ตอบคำถามสุดสำคัญของทริปนี้",meme:"⚡"},
+ {title:"เกมที่ 5: กดจังหวะคนจะไปเที่ยว",desc:"กดปุ่มตอนคำว่า GO ปรากฏขึ้น!",meme:"⏱️"}
+];
+function show(id){["intro","game","ending","celebration","declined"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function noAttempt(){decline()}
+function startParty(){level=0;round=1;show("game");renderGame()}
+function renderGame(){
+ done=false;const g=games[level];$("counter").textContent=`รอบ ${round} • เกม ${level+1}/5`;$("bar").style.width=(level/5*100)+"%";
+ $("meme").textContent=g.meme;$("gameTitle").textContent=g.title;$("gameDesc").textContent=g.desc;
+ $("gameArea").innerHTML="";$("status").textContent="";$("nextBtn").classList.add("hidden");
+ if(level===0)gameCatch();if(level===1)gamePack();if(level===2)gameMemory();if(level===3)gameQuiz();if(level===4)gameTiming();
+}
+function win(msg="ผ่านด่านแล้ว!"){
+ if(done)return;done=true;$("status").textContent=msg+" 🎉";$("nextBtn").classList.remove("hidden");
+}
+function gameCatch(){
+  catchCount=0;
+  const arena=document.createElement("div");
+  arena.className="catch-arena";
+  const label=document.createElement("p");
+  label.textContent="จับตัวมีมให้ได้ 3 ครั้ง!";
+  label.style.margin="4px 0 8px";
+  const b=document.createElement("button");
+  b.className="tile";
+  b.type="button";
+  b.textContent="🗿";
+  arena.append(b);
+  $("gameArea").append(label,arena);
+
+  function moveMeme(){
+    const maxX=Math.max(0,arena.clientWidth-b.offsetWidth);
+    const maxY=Math.max(0,arena.clientHeight-b.offsetHeight);
+    b.style.left=(Math.random()*maxX)+"px";
+    b.style.top=(Math.random()*maxY)+"px";
+  }
+
+  // เริ่มต้นตรงกลางสนาม
+  requestAnimationFrame(()=>{
+    b.style.left=Math.max(0,(arena.clientWidth-b.offsetWidth)/2)+"px";
+    b.style.top=Math.max(0,(arena.clientHeight-b.offsetHeight)/2)+"px";
+  });
+
+  b.onclick=()=>{
+    if(done)return;
+    catchCount++;
+    if(catchCount>=3){
+      b.textContent="💥";
+      b.disabled=true;
+      win("จับได้แล้ว! เจ้ามีมยอมแพ้");
+    }else{
+      $("status").textContent=`จับได้ ${catchCount}/3 — มีมหนีอีกแล้ว! 🏃`;
+      moveMeme();
+    }
+  };
+}
+function gamePack(){
+ const opts=[["🧴","น้ำดื่ม",1],["🧢","หมวก",1],["🧱","ก้อนอิฐ",0],["🛋️","โซฟา",0],["📱","โทรศัพท์",1]];
+ let selected=0;opts.forEach(o=>{const b=document.createElement("button");b.className="choice";b.innerHTML=`<span class="big">${o[0]}</span><br>${o[1]}`;b.onclick=()=>{if(b.disabled||done)return;b.disabled=true;if(o[2]){selected++;$("status").textContent=`ของจำเป็น ${selected}/2`;if(selected===2)win("แพ็กกระเป๋าพร้อม!")}else{$("status").textContent="อันนี้จะเอาไปทำไมก่อน 😂";b.style.opacity=".4"}};$("gameArea").append(b)});
+}
+function gameMemory(){
+ const seq=["🍕","🚌","🌴"];let shown=document.createElement("div");shown.className="big";shown.textContent=seq.join(" ");$("gameArea").append("จำลำดับนี้ไว้ 2 วินาที: ",shown);
+ setTimeout(()=>{shown.textContent="❓ ❓ ❓";let picks=[];seq.forEach((v,i)=>{let b=document.createElement("button");b.className="tile";b.textContent=["🍕","🚌","🌴","🐸","🎮","🍉"][i];b.onclick=()=>{if(done)return;picks.push(v);b.disabled=true;if(picks.length===3){if(picks.join("")===seq.join(""))win("ความจำระดับเทพ!");else{$("status").textContent="เกือบแล้ว ลองใหม่ได้";picks=[];document.querySelectorAll("#gameArea button").forEach(x=>x.disabled=false)}}};$("gameArea").append(b)})},2000);
+}
+function gameQuiz(){
+ $("gameArea").innerHTML='<div class="big">ถ้าไปเที่ยว สิ่งแรกที่ควรทำคือ?</div>';
+ [["📍","นัดสถานที่"],["💸","เช็กงบ"],["😴","นอนต่อ"]].forEach((o,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=o.join(" ");b.onclick=()=>{if(i<2)win("ถูกต้อง! วางแผนก่อนลุย");else $("status").textContent="อันนี้เรียกว่าไม่ได้ออกจากบ้าน 😂"};$("gameArea").append(b)});
+}
+function gameTiming(){
+ $("gameArea").innerHTML='<p id="signal" class="big">รอคำว่า GO...</p><button id="tap" class="mainbtn" disabled>กดเมื่อพร้อม!</button>';
+ let signal=$("signal"),tap=$("tap"),ready=false;
+ const delay=1200+Math.random()*2200;
+ setTimeout(()=>{if(done)return;ready=true;signal.textContent="GO!!!";tap.disabled=false;tap.onclick=()=>{if(ready)win("รีแอ็กชันไวกว่าแสง!");};},delay);
+ tap.onclick=()=>{if(!ready)$("status").textContent="ใจเย็นนน ยังไม่ GO! 😂";else win("รีแอ็กชันไวกว่าแสง!")};
+}
+function nextGame(){
+ if(!done)return;
+ level++;
+ if(level<5){
+   renderGame();
+ }else{
+   round++;
+   level=0;
+   const taunt=roundTaunts[(round-2)%roundTaunts.length];
+   $("loopMessage").textContent=`จนกว่ามึงจะไปเที่ยวกับกู เกมนี้จะไม่มีวันจบ 😂 • ${taunt}`;
+   renderGame();
+ }
+}
+function celebrate(){show("celebration")}
+function decline(){show("declined")}
+</script>
+</body></html>
